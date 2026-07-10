@@ -31,7 +31,9 @@ S::Int S::GUI::HotspotSimpleButton::Paint(Int message)
 
 	Surface	*surface = GetDrawSurface();
 	Rect	 frame	 = Rect(GetRealPosition(), GetRealSize());
-	Int	 radius	 = Math::Round(4 * surface->GetSurfaceDPI() / 96.0);
+	Int	 radius	 = Math::Round(7 * surface->GetSurfaceDPI() / 96.0);
+
+	surface->StartPaint(frame);
 
 	switch (message)
 	{
@@ -46,6 +48,8 @@ S::Int S::GUI::HotspotSimpleButton::Paint(Int message)
 
 			break;
 	}
+
+	surface->EndPaint();
 
 	return Success();
 }

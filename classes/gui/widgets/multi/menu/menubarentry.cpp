@@ -319,20 +319,7 @@ S::Void S::GUI::MenubarEntry::ClosePopupMenu()
 
 	popup->internalRequestClose.Disconnect(&MenubarEntry::ClosePopupMenu, this);
 
-	if (IsRegistered())
-	{
-		Window	*window	 = container->GetContainerWindow();
-		Surface	*surface = GetDrawSurface();
-		Rect	 frame	 = Rect(GetRealPosition(), GetRealSize());
-
-		surface->StartPaint(frame);
-
-		if (!window->IsMouseOn(frame)) Paint(SP_MOUSEOUT);
-
-		hotspot->Activate();
-
-		surface->EndPaint();
-	}
+	if (IsRegistered()) hotspot->Activate();
 
 	popupMenuClosed = S::System::System::Clock();
 }
