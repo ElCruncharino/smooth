@@ -10,6 +10,8 @@
 
 #include <smooth/gui/widgets/hotspot/simplebutton.h>
 #include <smooth/graphics/surface.h>
+#include <smooth/basic/setup.h>
+#include <smooth/misc/math.h>
 
 const S::Short	 S::GUI::HotspotSimpleButton::classID = S::Object::RequestClassID();
 
@@ -29,20 +31,18 @@ S::Int S::GUI::HotspotSimpleButton::Paint(Int message)
 
 	Surface	*surface = GetDrawSurface();
 	Rect	 frame	 = Rect(GetRealPosition(), GetRealSize());
+	Int	 radius	 = Math::Round(4 * surface->GetSurfaceDPI() / 96.0);
 
 	switch (message)
 	{
 		case SP_MOUSEIN:
 		case SP_MOUSEUP:
-			surface->Frame(frame, FRAME_UP);
-
-			break;
 		case SP_MOUSEDOWN:
-			surface->Frame(frame, FRAME_DOWN);
+			surface->Box(frame, Setup::HighlightColor, Rect::Outlined | Rect::Rounded, Size(radius, radius));
 
 			break;
 		case SP_MOUSEOUT:
-			surface->Box(frame, GetBackgroundColor(), Rect::Outlined);
+			surface->Frame(frame, FRAME_FLAT);
 
 			break;
 	}
