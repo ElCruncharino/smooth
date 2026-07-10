@@ -401,6 +401,44 @@ S::Int S::GUI::SurfaceCairo::Box(const Rect &iRect, const Color &color, Int styl
 			cairo_fill(paintContextCairo);
 		}
 	}
+	else if (style == (Rect::Outlined | Rect::Rounded))
+	{
+		Float	 oLeft	 = rect.left   + 0.5;
+		Float	 oTop	 = rect.top    + 0.5;
+		Float	 oRight	 = rect.right  - 0.5;
+		Float	 oBottom = rect.bottom - 0.5;
+
+		if (!painting)
+		{
+			cairo_set_line_width(context, 1.0);
+
+			cairo_move_to(context, oLeft + ellipse.cx, oTop);
+			cairo_line_to(context, oRight - ellipse.cx, oTop);
+			cairo_curve_to(context, oRight, oTop, oRight, oTop, oRight, oTop + ellipse.cy);
+			cairo_line_to(context, oRight, oBottom - ellipse.cy);
+			cairo_curve_to(context, oRight, oBottom, oRight, oBottom, oRight - ellipse.cx, oBottom);
+			cairo_line_to(context, oLeft + ellipse.cx, oBottom);
+			cairo_curve_to(context, oLeft, oBottom, oLeft, oBottom, oLeft, oBottom - ellipse.cy);
+			cairo_line_to(context, oLeft, oTop + ellipse.cy);
+			cairo_curve_to(context, oLeft, oTop, oLeft, oTop, oLeft + ellipse.cx, oTop);
+
+			cairo_stroke(context);
+		}
+
+		cairo_set_line_width(paintContextCairo, 1.0);
+
+		cairo_move_to(paintContextCairo, oLeft + ellipse.cx, oTop);
+		cairo_line_to(paintContextCairo, oRight - ellipse.cx, oTop);
+		cairo_curve_to(paintContextCairo, oRight, oTop, oRight, oTop, oRight, oTop + ellipse.cy);
+		cairo_line_to(paintContextCairo, oRight, oBottom - ellipse.cy);
+		cairo_curve_to(paintContextCairo, oRight, oBottom, oRight, oBottom, oRight - ellipse.cx, oBottom);
+		cairo_line_to(paintContextCairo, oLeft + ellipse.cx, oBottom);
+		cairo_curve_to(paintContextCairo, oLeft, oBottom, oLeft, oBottom, oLeft, oBottom - ellipse.cy);
+		cairo_line_to(paintContextCairo, oLeft, oTop + ellipse.cy);
+		cairo_curve_to(paintContextCairo, oLeft, oTop, oLeft, oTop, oLeft + ellipse.cx, oTop);
+
+		cairo_stroke(paintContextCairo);
+	}
 	else if (style == Rect::Outlined)
 	{
 		if (!painting)

@@ -142,6 +142,14 @@ S::Int S::GUI::SurfaceBackend::Line(const Point &pos1, const Point &pos2, const 
 
 S::Int S::GUI::SurfaceBackend::Frame(const Rect &iRect, Short style)
 {
+	if (style == FRAME_FLAT)
+	{
+		Color	 color	= Color(Math::Max(Setup::BackgroundColor.GetRed() - 48, 0), Math::Max(Setup::BackgroundColor.GetGreen() - 48, 0), Math::Max(Setup::BackgroundColor.GetBlue() - 48, 0));
+		Int	 radius = Math::Round(4 * GetSurfaceDPI() / 96.0);
+
+		return Box(iRect, color, Rect::Outlined | Rect::Rounded, Size(radius, radius));
+	}
+
 	Rect	 rect = rightToLeft.TranslateRect(iRect);
 
 	Point	 p1 = Point(rect.left,	    rect.top);
@@ -162,10 +170,6 @@ S::Int S::GUI::SurfaceBackend::Frame(const Rect &iRect, Short style)
 		case FRAME_DOWN:
 			color1 = Color(Math::Max(Setup::BackgroundColor.GetRed() - 64, 0), Math::Max(Setup::BackgroundColor.GetGreen() - 64, 0), Math::Max(Setup::BackgroundColor.GetBlue() - 64, 0));
 			color2 = Color(Math::Min(Setup::BackgroundColor.GetRed() + 64, 255), Math::Min(Setup::BackgroundColor.GetGreen() + 64, 255), Math::Min(Setup::BackgroundColor.GetBlue() + 64, 255));
-
-			break;
-		case FRAME_FLAT:
-			color1 = color2 = Color(Math::Max(Setup::BackgroundColor.GetRed() - 48, 0), Math::Max(Setup::BackgroundColor.GetGreen() - 48, 0), Math::Max(Setup::BackgroundColor.GetBlue() - 48, 0));
 
 			break;
 	}
