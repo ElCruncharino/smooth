@@ -45,6 +45,7 @@ S::Int S::GUI::TabWidget::Paint(Int message)
 
 				Rect	 frame	    = Rect(GetRealPosition(), GetRealSize());
 				Int	 offset	    = 19 * surface->GetSurfaceDPI() / 96;
+				Int	 pad	    = Math::Round(10 * surface->GetSurfaceDPI() / 96.0);
 
 				Int	 luma	    = (Setup::BackgroundColor.GetRed() * 299 + Setup::BackgroundColor.GetGreen() * 587 + Setup::BackgroundColor.GetBlue() * 114) / 1000;
 				Long	 lightColor = luma < 128 ? Setup::DividerLightColor : Setup::DividerDarkColor;
@@ -65,7 +66,7 @@ S::Int S::GUI::TabWidget::Paint(Int message)
 					Size		 sSize	= bitmap == NIL ? Size() : Size(bitmap.GetSize().cx / (bitmap.GetSize().cy / 15.0) , 15) * surface->GetSurfaceDPI() / 96;
 
 					frame.left  = frame.right + 1;
-					frame.right = frame.left + widget->GetScaledTextWidth() + sSize.cx + 6 + Int(widget->GetText() != NIL ? 6 : 0);
+					frame.right = frame.left + widget->GetScaledTextWidth() + sSize.cx + pad + Int(widget->GetText() != NIL ? pad : 0);
 
 					if (widget->IsVisible())
 					{
@@ -105,7 +106,7 @@ S::Int S::GUI::TabWidget::Paint(Int message)
 						surface->BlitFromBitmap(bitmap, Rect(Point(0, 0), bitmap.GetSize()), Rect(Point(frame.left + 3 + (widget->IsVisible() ? 1 : 0), frame.top + 2), sSize));
 					}
 
-					surface->SetText(widget->GetText(), Rect(Point(frame.left + sSize.cx + 6 + (widget->IsVisible() ? 1 : 0), frame.top + Math::Ceil(Float(frame.GetHeight() - widget->GetFont().GetScaledTextSizeY()) / 2) - 1), Size(widget->GetScaledTextWidth() + sSize.cx, offset - 2)), widget->GetFont());
+					surface->SetText(widget->GetText(), Rect(Point(frame.left + sSize.cx + pad + (widget->IsVisible() ? 1 : 0), frame.top + Math::Ceil(Float(frame.GetHeight() - widget->GetFont().GetScaledTextSizeY()) / 2) - 1), Size(widget->GetScaledTextWidth() + sSize.cx, offset - 2)), widget->GetFont());
 
 					if (widget->IsVisible())
 					{
@@ -150,6 +151,7 @@ S::Int S::GUI::TabWidget::Process(Int message, Int wParam, Int lParam)
 				Surface	*surface = GetDrawSurface();
 				Point	 realPos = GetRealPosition();
 				Int	 offset	 = 19 * surface->GetSurfaceDPI() / 96;
+				Int	 pad	 = Math::Round(10 * surface->GetSurfaceDPI() / 96.0);
 				Rect	 frame	 = Rect(Point(0, realPos.y + 1), Size(realPos.x, offset - 1));
 
 				for (Int i = 0; i < GetNOfObjects(); i++)
@@ -160,7 +162,7 @@ S::Int S::GUI::TabWidget::Process(Int message, Int wParam, Int lParam)
 					Size		 sSize	= bitmap == NIL ? Size() : Size(bitmap.GetSize().cx / (bitmap.GetSize().cy / 15.0) , 15) * surface->GetSurfaceDPI() / 96;
 
 					frame.left  = frame.right + 1;
-					frame.right = frame.left + widget->GetScaledTextWidth() + sSize.cx + 6 + Int(widget->GetText() != NIL ? 6 : 0);
+					frame.right = frame.left + widget->GetScaledTextWidth() + sSize.cx + pad + Int(widget->GetText() != NIL ? pad : 0);
 
 					if (!widget->IsVisible() && window->IsMouseOn(frame)) { SelectTab(widget); break; }
 				}

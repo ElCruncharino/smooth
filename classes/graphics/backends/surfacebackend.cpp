@@ -146,9 +146,15 @@ S::Int S::GUI::SurfaceBackend::Frame(const Rect &iRect, Short style)
 	{
 		Int	 luma	= (Setup::BackgroundColor.GetRed() * 299 + Setup::BackgroundColor.GetGreen() * 587 + Setup::BackgroundColor.GetBlue() * 114) / 1000;
 		Color	 color	= luma < 128 ? Setup::DividerLightColor : Setup::DividerDarkColor;
-		Int	 radius = Math::Round(4 * GetSurfaceDPI() / 96.0);
+		Int	 radius = Math::Round(7 * GetSurfaceDPI() / 96.0);
 
-		return Box(iRect, color, Rect::Outlined | Rect::Rounded, Size(radius, radius));
+		StartPaint(rightToLeft.TranslateRect(iRect));
+
+		Int	 result = Box(iRect, color, Rect::Outlined | Rect::Rounded, Size(radius, radius));
+
+		EndPaint();
+
+		return result;
 	}
 
 	Rect	 rect = rightToLeft.TranslateRect(iRect);
