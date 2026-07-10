@@ -160,8 +160,8 @@ S::Void S::GUI::EditBox::OnSelectEntry(ListEntry *entry)
 
 S::Void S::GUI::EditBox::OnChangeSize(const Size &nSize)
 {
-	cursor->SetMetrics(Point(3, Math::Ceil(Float(nSize.cy - font.GetUnscaledTextSizeY()) / 2) - 2),
-			   nSize - Size(6 + (comboBox != NIL ? 17 : 0), Math::Ceil(Float(nSize.cy - font.GetUnscaledTextSizeY()) / 2) - 1));
+	cursor->SetMetrics(Point(6, Math::Ceil(Float(nSize.cy - font.GetUnscaledTextSizeY()) / 2) - 2),
+			   nSize - Size(12 + (comboBox != NIL ? 17 : 0), Math::Ceil(Float(nSize.cy - font.GetUnscaledTextSizeY()) / 2) - 1));
 
 	if (comboBox != NIL) comboBox->SetSize(nSize);
 }
