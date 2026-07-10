@@ -43,8 +43,7 @@ S::Int S::GUI::GroupBox::Paint(Int message)
 				Surface	*surface  = GetDrawSurface();
 				Rect	 frame	  = Rect(GetRealPosition(), GetRealSize());
 
-				surface->Frame(frame, FRAME_DOWN);
-				surface->Frame(frame + Point(1, 1) - Size(2, 2), FRAME_UP);
+				surface->Frame(frame, FRAME_FLAT);
 
 				Rect	 textRect = Rect(GetRealPosition() + Point(10 * surface->GetSurfaceDPI() / 96.0, -Math::Ceil(Float(scaledTextSize.cy) / 2)), Size(scaledTextSize.cx, Math::Round(scaledTextSize.cy * 1.2)) + Size(3, 0) * surface->GetSurfaceDPI() / 96.0);
 

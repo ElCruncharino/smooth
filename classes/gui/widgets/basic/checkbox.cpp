@@ -83,7 +83,7 @@ S::Int S::GUI::CheckBox::Paint(Int message)
 				if (IsActive())	surface->Box(valueFrame, Setup::ClientColor, Rect::Filled);
 				else		surface->Box(valueFrame, Setup::BackgroundColor, Rect::Filled);
 
-				surface->Frame(valueFrame, FRAME_DOWN);
+				surface->Frame(valueFrame, FRAME_FLAT);
 
 				if (*variable == True)
 				{

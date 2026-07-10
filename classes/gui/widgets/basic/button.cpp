@@ -90,8 +90,7 @@ S::Int S::GUI::Button::Paint(Int message)
 
 				if (!(flags & BF_NOFRAME))
 				{
-					surface->Frame(frame, FRAME_DOWN);
-					surface->Frame(Rect(GetRealPosition() + Point(1, 1), GetRealSize() - Size(2, 2)), FRAME_UP);
+					surface->Frame(frame, FRAME_FLAT);
 				}
 
 				if (text != NIL)

@@ -164,6 +164,10 @@ S::Int S::GUI::SurfaceBackend::Frame(const Rect &iRect, Short style)
 			color2 = Color(Math::Min(Setup::BackgroundColor.GetRed() + 64, 255), Math::Min(Setup::BackgroundColor.GetGreen() + 64, 255), Math::Min(Setup::BackgroundColor.GetBlue() + 64, 255));
 
 			break;
+		case FRAME_FLAT:
+			color1 = color2 = Color(Math::Max(Setup::BackgroundColor.GetRed() - 48, 0), Math::Max(Setup::BackgroundColor.GetGreen() - 48, 0), Math::Max(Setup::BackgroundColor.GetBlue() - 48, 0));
+
+			break;
 	}
 
 	Bool	 preRTL = rightToLeft.GetRightToLeft();

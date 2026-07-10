@@ -78,6 +78,7 @@ namespace smooth
 
 		const Short	 FRAME_UP	= 0;
 		const Short	 FRAME_DOWN	= 1;
+		const Short	 FRAME_FLAT	= 2;
 	};
 };
 

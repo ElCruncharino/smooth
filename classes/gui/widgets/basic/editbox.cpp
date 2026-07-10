@@ -102,7 +102,7 @@ S::Int S::GUI::EditBox::Paint(Int message)
 			cursor->SetBackgroundColor(backgroundColor);
 
 			surface->Box(frame, backgroundColor, Rect::Filled);
-			surface->Frame(frame, FRAME_DOWN);
+			surface->Frame(frame, FRAME_FLAT);
 
 			Widget::Paint(message);
 
