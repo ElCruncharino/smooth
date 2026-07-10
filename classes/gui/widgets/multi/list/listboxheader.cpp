@@ -133,14 +133,14 @@ S::Int S::GUI::ListBoxHeader::Paint(Int message)
 				Rect	 frame	 = Rect(GetRealPosition(), GetRealSize());
 
 				surface->Box(frame, Setup::BackgroundColor, Rect::Filled);
-				surface->Frame(frame, FRAME_UP);
+				surface->Frame(frame, FRAME_FLAT);
 
 				for (Int i = 0; i < tabWidths.Length(); i++)
 				{
 					frame.right = (Int) Math::Min(frame.left + Math::Abs(Math::Round(tabWidths.GetNth(i) * surface->GetSurfaceDPI() / 96.0)), realPos.x + GetRealSize().cx);
 
 					surface->Box(frame, Setup::BackgroundColor, Rect::Filled);
-					surface->Frame(frame, FRAME_UP);
+					surface->Frame(frame, FRAME_FLAT);
 
 					Font	 nFont = font;
 

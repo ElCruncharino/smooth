@@ -86,11 +86,11 @@ S::Int S::GUI::ComboBox::Paint(Int message)
 				if (IsActive())	surface->Box(frame, Setup::ClientColor, Rect::Filled);
 				else		surface->Box(frame, Setup::BackgroundColor, Rect::Filled);
 
-				surface->Frame(frame, FRAME_DOWN);
+				surface->Frame(frame, FRAME_FLAT);
 			}
 
 			surface->Box(frame + Point(frame.GetWidth() - frame.GetHeight() + 1, 1) - Size(frame.GetWidth() - frame.GetHeight() + 2, 2), Setup::BackgroundColor, Rect::Filled);
-			surface->Frame(frame + Point(frame.GetWidth() - frame.GetHeight() + 1, 1) - Size(frame.GetWidth() - frame.GetHeight() + 2, 2), FRAME_UP);
+			surface->Frame(frame + Point(frame.GetWidth() - frame.GetHeight() + 1, 1) - Size(frame.GetWidth() - frame.GetHeight() + 2, 2), FRAME_FLAT);
 
 			{
 				Int	 height	   = Math::Round(3 * surface->GetSurfaceDPI() / 96.0);

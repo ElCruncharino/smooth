@@ -46,11 +46,11 @@ S::Int S::GUI::TabWidget::Paint(Int message)
 				Rect	 frame	    = Rect(GetRealPosition(), GetRealSize());
 				Int	 offset	    = 19 * surface->GetSurfaceDPI() / 96;
 
-				Long	 lightColor = Color(Math::Min(Setup::BackgroundColor.GetRed() + 64, 255), Math::Min(Setup::BackgroundColor.GetGreen() + 64, 255), Math::Min(Setup::BackgroundColor.GetBlue() + 64, 255));
-				Long	 darkColor  = Color(Math::Max(Setup::BackgroundColor.GetRed() - 64, 0), Math::Max(Setup::BackgroundColor.GetGreen() - 64, 0), Math::Max(Setup::BackgroundColor.GetBlue() - 64, 0));
+				Long	 lightColor = Color(Math::Max(Setup::BackgroundColor.GetRed() - 48, 0), Math::Max(Setup::BackgroundColor.GetGreen() - 48, 0), Math::Max(Setup::BackgroundColor.GetBlue() - 48, 0));
+				Long	 darkColor  = lightColor;
 
 				surface->Box(frame, Setup::BackgroundColor, Rect::Filled);
-				surface->Frame(frame + Point(0, offset) - Size(0, offset), FRAME_UP);
+				surface->Frame(frame + Point(0, offset) - Size(0, offset), FRAME_FLAT);
 
 				frame.right  = frame.left;
 				frame.bottom = frame.top + offset;
@@ -78,7 +78,7 @@ S::Int S::GUI::TabWidget::Paint(Int message)
 
 					if (prev != NIL && prev->IsVisible()) frame.left++;
 
-					surface->Frame(frame + Size(1, 1), FRAME_UP);
+					surface->Frame(frame + Size(1, 1), FRAME_FLAT);
 
 					if (IsRightToLeft()) { frame.left++; frame.right++; }
 

@@ -94,7 +94,7 @@ S::Int S::GUI::Slider::Paint(Int message)
 			if (!dragging)	surface->Box(sliderRect, Setup::BackgroundColor, Rect::Filled);
 			else		surface->Box(sliderRect, Setup::LightGrayColor, Rect::Filled);
 
-			surface->Frame(sliderRect, FRAME_UP);
+			surface->Frame(sliderRect, FRAME_FLAT);
 
 			surface->EndPaint();
 

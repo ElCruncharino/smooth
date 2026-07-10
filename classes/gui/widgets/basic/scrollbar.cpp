@@ -94,8 +94,8 @@ S::Int S::GUI::Scrollbar::Paint(Int message)
 			surface->Box(arrow1Frame, Setup::BackgroundColor, Rect::Filled);
 			surface->Box(arrow2Frame, Setup::BackgroundColor, Rect::Filled);
 
-			surface->Frame(arrow1Frame, FRAME_UP);
-			surface->Frame(arrow2Frame, FRAME_UP);
+			surface->Frame(arrow1Frame, FRAME_FLAT);
+			surface->Frame(arrow2Frame, FRAME_FLAT);
 
 			if (subtype == OR_HORZ)
 			{
@@ -260,7 +260,7 @@ S::Void S::GUI::Scrollbar::OnValueChange()
 
 	if (!dragging) surface->Box(sliderFrame, Setup::BackgroundColor, Rect::Filled);
 
-	surface->Frame(sliderFrame, FRAME_UP);
+	surface->Frame(sliderFrame, FRAME_FLAT);
 
 	surface->EndPaint();
 }
