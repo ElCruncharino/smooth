@@ -206,5 +206,5 @@ S::Void S::GUI::PopupMenu::OnToolWindowPaint()
 	Surface	*surface = toolWindow->GetDrawSurface();
 	Rect	 frame = Rect(Point(0, 0), GetRealSize());
 
-	surface->Frame(frame, FRAME_UP);
+	surface->Frame(frame, FRAME_FLAT);
 }

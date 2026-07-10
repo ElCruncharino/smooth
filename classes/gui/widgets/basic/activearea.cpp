@@ -49,7 +49,7 @@ S::Int S::GUI::ActiveArea::Paint(Int message)
 				Rect	 frame	 = Rect(GetRealPosition(), GetRealSize());
 
 				surface->Box(frame + Point(1, 1) - Size(2, 2), areaColor, Rect::Filled);
-				surface->Frame(frame, FRAME_DOWN);
+				surface->Frame(frame, FRAME_FLAT);
 			}
 
 			break;

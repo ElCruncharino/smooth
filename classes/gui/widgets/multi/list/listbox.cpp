@@ -132,7 +132,7 @@ S::Int S::GUI::ListBox::Paint(Int message)
 			if (IsActive())	surface->Box(frame + Point(0, headerHeight) - Size(scrollbarWidth, headerHeight), Setup::ClientColor, Rect::Filled);
 			else		surface->Box(frame + Point(0, headerHeight) - Size(scrollbarWidth, headerHeight), Setup::BackgroundColor, Rect::Filled);
 
-			surface->Frame(frame, FRAME_DOWN);
+			surface->Frame(frame, FRAME_FLAT);
 
 			Widget::Paint(message);
 

@@ -58,7 +58,7 @@ S::Int S::GUI::Progressbar::Paint(Int message)
 			if (IsActive())	surface->Box(frame + Point(1, 1) - Size(2, 2), Setup::ClientColor, Rect::Filled);
 			else		surface->Box(frame + Point(1, 1) - Size(2, 2), Setup::BackgroundColor, Rect::Filled);
 
-			if (message != SP_UPDATE) surface->Frame(frame, FRAME_DOWN);
+			if (message != SP_UPDATE) surface->Frame(frame, FRAME_FLAT);
 
 			if (value > 0)
 			{

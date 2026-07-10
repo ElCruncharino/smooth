@@ -103,7 +103,7 @@ S::Int S::GUI::MultiEdit::Paint(Int message)
 			cursor->SetBackgroundColor(backgroundColor);
 
 			surface->Box(frame, backgroundColor, Rect::Filled);
-			surface->Frame(frame, FRAME_DOWN);
+			surface->Frame(frame, FRAME_FLAT);
 
 			Widget::Paint(message);
 

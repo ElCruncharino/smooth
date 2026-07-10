@@ -94,7 +94,7 @@ S::Int S::GUI::Arrows::Paint(Int message)
 		case SP_PAINT:
 			surface->StartPaint(frame);
 
-			surface->Frame(frame, FRAME_UP);
+			surface->Frame(frame, FRAME_FLAT);
 
 			if (subtype == OR_HORZ)
 			{

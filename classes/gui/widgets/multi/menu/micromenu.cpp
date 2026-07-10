@@ -90,7 +90,7 @@ S::Int S::GUI::MicroMenu::Paint(Int message)
 
 			if (IsBackgroundColorSet()) surface->Box(frame, GetBackgroundColor(), Rect::Filled);
 
-			surface->Frame(frame, FRAME_UP);
+			surface->Frame(frame, FRAME_FLAT);
 
 			if (subtype == OR_HORZ)
 			{
@@ -123,7 +123,7 @@ S::Int S::GUI::MicroMenu::Paint(Int message)
 
 			break;
 		case SP_MOUSEOUT:
-			if (hotspot->IsActive()) surface->Frame(frame, FRAME_UP);
+			if (hotspot->IsActive()) surface->Frame(frame, FRAME_FLAT);
 
 			break;
 	}

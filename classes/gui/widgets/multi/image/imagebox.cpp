@@ -118,7 +118,7 @@ S::Int S::GUI::ImageBox::Paint(Int message)
 			if (IsActive())	surface->Box(frame - Size(0, scrollbarHeight), Setup::ClientColor, Rect::Filled);
 			else		surface->Box(frame - Size(0, scrollbarHeight), Setup::BackgroundColor, Rect::Filled);
 
-			surface->Frame(frame, FRAME_DOWN);
+			surface->Frame(frame, FRAME_FLAT);
 
 			Widget::Paint(message);
 
