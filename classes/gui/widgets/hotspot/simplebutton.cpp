@@ -42,7 +42,7 @@ S::Int S::GUI::HotspotSimpleButton::Paint(Int message)
 
 			break;
 		case SP_MOUSEOUT:
-			surface->Frame(frame, FRAME_FLAT);
+			surface->Box(frame, GetBackgroundColor(), Rect::Outlined | Rect::Rounded, Size(radius, radius));
 
 			break;
 	}

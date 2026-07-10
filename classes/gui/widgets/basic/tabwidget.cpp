@@ -46,7 +46,8 @@ S::Int S::GUI::TabWidget::Paint(Int message)
 				Rect	 frame	    = Rect(GetRealPosition(), GetRealSize());
 				Int	 offset	    = 19 * surface->GetSurfaceDPI() / 96;
 
-				Long	 lightColor = Color(Math::Max(Setup::BackgroundColor.GetRed() - 48, 0), Math::Max(Setup::BackgroundColor.GetGreen() - 48, 0), Math::Max(Setup::BackgroundColor.GetBlue() - 48, 0));
+				Int	 luma	    = (Setup::BackgroundColor.GetRed() * 299 + Setup::BackgroundColor.GetGreen() * 587 + Setup::BackgroundColor.GetBlue() * 114) / 1000;
+				Long	 lightColor = luma < 128 ? Setup::DividerLightColor : Setup::DividerDarkColor;
 				Long	 darkColor  = lightColor;
 
 				surface->Box(frame, Setup::BackgroundColor, Rect::Filled);

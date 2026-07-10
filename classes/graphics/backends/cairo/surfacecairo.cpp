@@ -408,9 +408,11 @@ S::Int S::GUI::SurfaceCairo::Box(const Rect &iRect, const Color &color, Int styl
 		Float	 oRight	 = rect.right  - 0.5;
 		Float	 oBottom = rect.bottom - 0.5;
 
+		Float	 lineWidth = 1.5 * GetSurfaceDPI() / 96.0;
+
 		if (!painting)
 		{
-			cairo_set_line_width(context, 1.0);
+			cairo_set_line_width(context, lineWidth);
 
 			cairo_move_to(context, oLeft + ellipse.cx, oTop);
 			cairo_line_to(context, oRight - ellipse.cx, oTop);
@@ -425,7 +427,7 @@ S::Int S::GUI::SurfaceCairo::Box(const Rect &iRect, const Color &color, Int styl
 			cairo_stroke(context);
 		}
 
-		cairo_set_line_width(paintContextCairo, 1.0);
+		cairo_set_line_width(paintContextCairo, lineWidth);
 
 		cairo_move_to(paintContextCairo, oLeft + ellipse.cx, oTop);
 		cairo_line_to(paintContextCairo, oRight - ellipse.cx, oTop);
